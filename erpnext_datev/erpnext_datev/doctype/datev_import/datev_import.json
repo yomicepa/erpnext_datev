@@ -1,0 +1,306 @@
+{
+ "actions": [],
+ "autoname": "format:DATEV-IMP-{#####}",
+ "creation": "2026-12-01 18:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "company",
+  "import_file",
+  "column_break_main",
+  "status",
+  "create_missing_accounts",
+  "create_missing_parties",
+  "file_section",
+  "format_type",
+  "consultant_number",
+  "client_number",
+  "chart_of_accounts",
+  "column_break_file",
+  "fiscal_year_start",
+  "period_from",
+  "period_to",
+  "account_length",
+  "result_section",
+  "bookings",
+  "new_accounts",
+  "new_parties",
+  "column_break_result",
+  "total_debit",
+  "total_credit",
+  "journal_entries",
+  "preview_section",
+  "preview_html",
+  "preview",
+  "error_section",
+  "errors",
+  "totals_section",
+  "totals",
+  "file_hash"
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Company",
+   "options": "Company",
+   "read_only_depends_on": "eval: !['Draft', 'Checked'].includes(doc.status)",
+   "reqd": 1
+  },
+  {
+   "description": "A zip file exported from DATEV, or a single DATEV CSV file. Import one fiscal year per file.",
+   "fieldname": "import_file",
+   "fieldtype": "Attach",
+   "label": "DATEV File",
+   "read_only_depends_on": "eval: !['Draft', 'Checked'].includes(doc.status)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_main",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Draft",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "no_copy": 1,
+   "options": "Draft\nChecked\nQueued\nImported\nFailed\nUndone",
+   "read_only": 1
+  },
+  {
+   "default": "1",
+   "description": "Accounts that are in the file but not in ERPNext",
+   "fieldname": "create_missing_accounts",
+   "fieldtype": "Check",
+   "label": "Create Missing Accounts",
+   "read_only_depends_on": "eval: !['Draft', 'Checked'].includes(doc.status)"
+  },
+  {
+   "default": "1",
+   "description": "Customers and suppliers that are in the file but not in ERPNext",
+   "fieldname": "create_missing_parties",
+   "fieldtype": "Check",
+   "label": "Create Missing Customers / Suppliers",
+   "read_only_depends_on": "eval: !['Draft', 'Checked'].includes(doc.status)"
+  },
+  {
+   "depends_on": "eval: doc.format_type",
+   "fieldname": "file_section",
+   "fieldtype": "Section Break",
+   "label": "File"
+  },
+  {
+   "fieldname": "format_type",
+   "fieldtype": "Data",
+   "label": "Format",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "consultant_number",
+   "fieldtype": "Data",
+   "label": "Consultant ID",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "client_number",
+   "fieldtype": "Data",
+   "label": "Client ID",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "chart_of_accounts",
+   "fieldtype": "Data",
+   "label": "Chart of Accounts",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_file",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "fiscal_year_start",
+   "fieldtype": "Date",
+   "label": "Fiscal Year Start",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "period_from",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Period From",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "period_to",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Period To",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "account_length",
+   "fieldtype": "Int",
+   "label": "Account Number Length",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval: doc.format_type",
+   "fieldname": "result_section",
+   "fieldtype": "Section Break",
+   "label": "Result"
+  },
+  {
+   "fieldname": "bookings",
+   "fieldtype": "Int",
+   "label": "Bookings",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "new_accounts",
+   "fieldtype": "Int",
+   "label": "New Accounts",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "new_parties",
+   "fieldtype": "Int",
+   "label": "New Customers / Suppliers",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_result",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "total_debit",
+   "fieldtype": "Currency",
+   "label": "Total Debit",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_credit",
+   "fieldtype": "Currency",
+   "label": "Total Credit",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "journal_entries",
+   "fieldtype": "Int",
+   "label": "Journal Entries Created",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval: doc.preview",
+   "fieldname": "preview_section",
+   "fieldtype": "Section Break",
+   "label": "Preview"
+  },
+  {
+   "fieldname": "preview_html",
+   "fieldtype": "HTML",
+   "label": "Preview HTML"
+  },
+  {
+   "fieldname": "preview",
+   "fieldtype": "Long Text",
+   "hidden": 1,
+   "label": "Preview",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval: doc.errors",
+   "fieldname": "error_section",
+   "fieldtype": "Section Break",
+   "label": "Errors"
+  },
+  {
+   "fieldname": "errors",
+   "fieldtype": "Code",
+   "label": "Errors",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "depends_on": "eval: doc.totals && doc.totals.length",
+   "fieldname": "totals_section",
+   "fieldtype": "Section Break",
+   "label": "Totals per DATEV Account"
+  },
+  {
+   "fieldname": "totals",
+   "fieldtype": "Table",
+   "label": "Totals",
+   "no_copy": 1,
+   "options": "DATEV Import Total",
+   "read_only": 1
+  },
+  {
+   "fieldname": "file_hash",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "File Hash",
+   "no_copy": 1,
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-01 18:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Erpnext Datev",
+ "name": "DATEV Import",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "company",
+ "track_changes": 1
+}

@@ -17,7 +17,9 @@
   "column_break_6",
   "temporary_against_account_number",
   "opening_against_account_number",
-  "exclude_due_date"
+  "exclude_due_date",
+  "import_section",
+  "tax_rules"
  ],
  "fields": [
   {
@@ -93,11 +95,24 @@
    "fieldname": "exclude_due_date",
    "fieldtype": "Check",
    "label": "Exclude Due Date"
+  },
+  {
+   "collapsible": 1,
+   "description": "Used by DATEV Import to split gross amounts into net amount and VAT. The common tax codes (2, 3, 8, 9, 401) and the automatic VAT accounts of SKR03 and SKR04 are built in. Add a row to add a tax code or account, or to change a built-in one.",
+   "fieldname": "import_section",
+   "fieldtype": "Section Break",
+   "label": "Import: VAT Rules"
+  },
+  {
+   "fieldname": "tax_rules",
+   "fieldtype": "Table",
+   "label": "VAT Rules",
+   "options": "DATEV Tax Rule"
   }
  ],
  "grid_page_length": 50,
  "links": [],
- "modified": "2026-11-24 14:00:00.000000",
+ "modified": "2026-12-01 18:00:00.000000",
  "modified_by": "Administrator",
  "module": "Erpnext Datev",
  "name": "DATEV Settings",

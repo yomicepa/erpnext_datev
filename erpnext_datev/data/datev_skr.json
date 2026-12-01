@@ -1,0 +1,1622 @@
+{
+ "03": {
+  "automatic_accounts": {
+   "1511": [
+    "Input VAT",
+    7.0
+   ],
+   "1512": [
+    "Input VAT",
+    5.0
+   ],
+   "1517": [
+    "Input VAT",
+    16.0
+   ],
+   "1518": [
+    "Input VAT",
+    19.0
+   ],
+   "1711": [
+    "Output VAT",
+    null
+   ],
+   "1712": [
+    "Output VAT",
+    null
+   ],
+   "1714": [
+    "Output VAT",
+    null
+   ],
+   "1717": [
+    "Output VAT",
+    null
+   ],
+   "1718": [
+    "Output VAT",
+    null
+   ],
+   "2401": [
+    "Output VAT",
+    7.0
+   ],
+   "2402": [
+    "Output VAT",
+    0.0
+   ],
+   "2403": [
+    "Output VAT",
+    null
+   ],
+   "2406": [
+    "Output VAT",
+    19.0
+   ],
+   "2408": [
+    "Output VAT",
+    null
+   ],
+   "2431": [
+    "Output VAT",
+    7.0
+   ],
+   "2436": [
+    "Output VAT",
+    19.0
+   ],
+   "2751": [
+    "Output VAT",
+    null
+   ],
+   "2752": [
+    "Output VAT",
+    null
+   ],
+   "3010": [
+    "Input VAT",
+    null
+   ],
+   "3030": [
+    "Input VAT",
+    null
+   ],
+   "3060": [
+    "Input VAT",
+    null
+   ],
+   "3062": [
+    "Input VAT",
+    null
+   ],
+   "3066": [
+    "Input VAT",
+    null
+   ],
+   "3067": [
+    "Input VAT",
+    null
+   ],
+   "3070": [
+    "Input VAT",
+    null
+   ],
+   "3071": [
+    "Input VAT",
+    null
+   ],
+   "3075": [
+    "Input VAT",
+    null
+   ],
+   "3076": [
+    "Input VAT",
+    null
+   ],
+   "3089": [
+    "Input VAT",
+    null
+   ],
+   "3091": [
+    "Input VAT",
+    7.0
+   ],
+   "3092": [
+    "Input VAT",
+    19.0
+   ],
+   "3106": [
+    "Input VAT",
+    19.0
+   ],
+   "3108": [
+    "Input VAT",
+    7.0
+   ],
+   "3110": [
+    "Input VAT",
+    null
+   ],
+   "3113": [
+    "Input VAT",
+    null
+   ],
+   "3115": [
+    "Input VAT",
+    null
+   ],
+   "3120": [
+    "Input VAT",
+    null
+   ],
+   "3123": [
+    "Input VAT",
+    null
+   ],
+   "3125": [
+    "Input VAT",
+    null
+   ],
+   "3130": [
+    "Input VAT",
+    null
+   ],
+   "3133": [
+    "Input VAT",
+    null
+   ],
+   "3135": [
+    "Input VAT",
+    null
+   ],
+   "3140": [
+    "Input VAT",
+    null
+   ],
+   "3143": [
+    "Input VAT",
+    null
+   ],
+   "3145": [
+    "Input VAT",
+    null
+   ],
+   "3150": [
+    "Input VAT",
+    null
+   ],
+   "3151": [
+    "Input VAT",
+    null
+   ],
+   "3153": [
+    "Input VAT",
+    null
+   ],
+   "3154": [
+    "Input VAT",
+    null
+   ],
+   "3300": [
+    "Input VAT",
+    7.0
+   ],
+   "3347": [
+    "Input VAT",
+    7.0
+   ],
+   "3400": [
+    "Input VAT",
+    19.0
+   ],
+   "3418": [
+    "Input VAT",
+    19.0
+   ],
+   "3420": [
+    "Input VAT",
+    null
+   ],
+   "3425": [
+    "Input VAT",
+    null
+   ],
+   "3430": [
+    "Input VAT",
+    null
+   ],
+   "3435": [
+    "Input VAT",
+    null
+   ],
+   "3440": [
+    "Input VAT",
+    null
+   ],
+   "3505": [
+    "Input VAT",
+    5.5
+   ],
+   "3540": [
+    "Input VAT",
+    null
+   ],
+   "3550": [
+    "Input VAT",
+    null
+   ],
+   "3552": [
+    "Input VAT",
+    null
+   ],
+   "3553": [
+    "Input VAT",
+    null
+   ],
+   "3560": [
+    "Input VAT",
+    null
+   ],
+   "3565": [
+    "Input VAT",
+    null
+   ],
+   "3710": [
+    "Input VAT",
+    7.0
+   ],
+   "3714": [
+    "Input VAT",
+    null
+   ],
+   "3715": [
+    "Input VAT",
+    null
+   ],
+   "3717": [
+    "Input VAT",
+    null
+   ],
+   "3718": [
+    "Input VAT",
+    null
+   ],
+   "3720": [
+    "Input VAT",
+    19.0
+   ],
+   "3724": [
+    "Input VAT",
+    null
+   ],
+   "3725": [
+    "Input VAT",
+    null
+   ],
+   "3730": [
+    "Input VAT",
+    null
+   ],
+   "3731": [
+    "Input VAT",
+    7.0
+   ],
+   "3733": [
+    "Input VAT",
+    null
+   ],
+   "3734": [
+    "Input VAT",
+    null
+   ],
+   "3736": [
+    "Input VAT",
+    19.0
+   ],
+   "3738": [
+    "Input VAT",
+    null
+   ],
+   "3741": [
+    "Input VAT",
+    null
+   ],
+   "3743": [
+    "Input VAT",
+    null
+   ],
+   "3744": [
+    "Input VAT",
+    null
+   ],
+   "3745": [
+    "Input VAT",
+    null
+   ],
+   "3746": [
+    "Input VAT",
+    null
+   ],
+   "3748": [
+    "Input VAT",
+    null
+   ],
+   "3750": [
+    "Input VAT",
+    7.0
+   ],
+   "3754": [
+    "Input VAT",
+    null
+   ],
+   "3755": [
+    "Input VAT",
+    null
+   ],
+   "3760": [
+    "Input VAT",
+    19.0
+   ],
+   "3780": [
+    "Input VAT",
+    7.0
+   ],
+   "3784": [
+    "Input VAT",
+    null
+   ],
+   "3785": [
+    "Input VAT",
+    null
+   ],
+   "3787": [
+    "Input VAT",
+    null
+   ],
+   "3790": [
+    "Input VAT",
+    19.0
+   ],
+   "3792": [
+    "Input VAT",
+    null
+   ],
+   "3793": [
+    "Input VAT",
+    null
+   ],
+   "3794": [
+    "Input VAT",
+    5.5
+   ],
+   "3795": [
+    "Input VAT",
+    9.0
+   ],
+   "3798": [
+    "Input VAT",
+    null
+   ],
+   "8100": [
+    "Output VAT",
+    0.0
+   ],
+   "8105": [
+    "Output VAT",
+    0.0
+   ],
+   "8110": [
+    "Output VAT",
+    0.0
+   ],
+   "8120": [
+    "Output VAT",
+    0.0
+   ],
+   "8125": [
+    "Output VAT",
+    null
+   ],
+   "8130": [
+    "Output VAT",
+    null
+   ],
+   "8135": [
+    "Output VAT",
+    null
+   ],
+   "8140": [
+    "Output VAT",
+    0.0
+   ],
+   "8150": [
+    "Output VAT",
+    0.0
+   ],
+   "8160": [
+    "Output VAT",
+    0.0
+   ],
+   "8165": [
+    "Output VAT",
+    0.0
+   ],
+   "8191": [
+    "Output VAT",
+    null
+   ],
+   "8192": [
+    "Output VAT",
+    0.0
+   ],
+   "8194": [
+    "Output VAT",
+    null
+   ],
+   "8198": [
+    "Output VAT",
+    null
+   ],
+   "8199": [
+    "Output VAT",
+    null
+   ],
+   "8290": [
+    "Output VAT",
+    0.0
+   ],
+   "8300": [
+    "Output VAT",
+    7.0
+   ],
+   "8310": [
+    "Output VAT",
+    null
+   ],
+   "8315": [
+    "Output VAT",
+    null
+   ],
+   "8334": [
+    "Output VAT",
+    7.0
+   ],
+   "8335": [
+    "Output VAT",
+    null
+   ],
+   "8336": [
+    "Output VAT",
+    null
+   ],
+   "8337": [
+    "Output VAT",
+    null
+   ],
+   "8338": [
+    "Output VAT",
+    null
+   ],
+   "8339": [
+    "Output VAT",
+    null
+   ],
+   "8340": [
+    "Output VAT",
+    16.0
+   ],
+   "8400": [
+    "Output VAT",
+    19.0
+   ],
+   "8410": [
+    "Output VAT",
+    19.0
+   ],
+   "8449": [
+    "Output VAT",
+    null
+   ],
+   "8514": [
+    "Output VAT",
+    0.0
+   ],
+   "8515": [
+    "Output VAT",
+    0.0
+   ],
+   "8519": [
+    "Output VAT",
+    19.0
+   ],
+   "8591": [
+    "Output VAT",
+    7.0
+   ],
+   "8595": [
+    "Output VAT",
+    19.0
+   ],
+   "8609": [
+    "Output VAT",
+    null
+   ],
+   "8611": [
+    "Output VAT",
+    null
+   ],
+   "8613": [
+    "Output VAT",
+    null
+   ],
+   "8625": [
+    "Output VAT",
+    null
+   ],
+   "8630": [
+    "Output VAT",
+    null
+   ],
+   "8640": [
+    "Output VAT",
+    null
+   ],
+   "8649": [
+    "Output VAT",
+    null
+   ],
+   "8701": [
+    "Output VAT",
+    0.0
+   ],
+   "8702": [
+    "Output VAT",
+    0.0
+   ],
+   "8703": [
+    "Output VAT",
+    null
+   ],
+   "8704": [
+    "Output VAT",
+    null
+   ],
+   "8705": [
+    "Output VAT",
+    null
+   ],
+   "8706": [
+    "Output VAT",
+    0.0
+   ],
+   "8707": [
+    "Output VAT",
+    0.0
+   ],
+   "8708": [
+    "Output VAT",
+    null
+   ],
+   "8709": [
+    "Output VAT",
+    null
+   ],
+   "8710": [
+    "Output VAT",
+    7.0
+   ],
+   "8719": [
+    "Output VAT",
+    0.0
+   ],
+   "8720": [
+    "Output VAT",
+    19.0
+   ],
+   "8724": [
+    "Output VAT",
+    null
+   ],
+   "8725": [
+    "Output VAT",
+    null
+   ],
+   "8726": [
+    "Output VAT",
+    null
+   ],
+   "8730": [
+    "Output VAT",
+    null
+   ],
+   "8731": [
+    "Output VAT",
+    7.0
+   ],
+   "8734": [
+    "Output VAT",
+    0.0
+   ],
+   "8736": [
+    "Output VAT",
+    19.0
+   ],
+   "8738": [
+    "Output VAT",
+    null
+   ],
+   "8741": [
+    "Output VAT",
+    null
+   ],
+   "8742": [
+    "Output VAT",
+    null
+   ],
+   "8743": [
+    "Output VAT",
+    0.0
+   ],
+   "8745": [
+    "Output VAT",
+    null
+   ],
+   "8746": [
+    "Output VAT",
+    null
+   ],
+   "8748": [
+    "Output VAT",
+    null
+   ],
+   "8750": [
+    "Output VAT",
+    7.0
+   ],
+   "8760": [
+    "Output VAT",
+    19.0
+   ],
+   "8780": [
+    "Output VAT",
+    7.0
+   ],
+   "8790": [
+    "Output VAT",
+    19.0
+   ],
+   "8801": [
+    "Output VAT",
+    null
+   ],
+   "8807": [
+    "Output VAT",
+    null
+   ],
+   "8808": [
+    "Output VAT",
+    null
+   ],
+   "8820": [
+    "Output VAT",
+    null
+   ],
+   "8827": [
+    "Output VAT",
+    null
+   ],
+   "8828": [
+    "Output VAT",
+    null
+   ],
+   "8850": [
+    "Output VAT",
+    null
+   ],
+   "8851": [
+    "Output VAT",
+    null
+   ],
+   "8852": [
+    "Output VAT",
+    null
+   ],
+   "8910": [
+    "Output VAT",
+    null
+   ],
+   "8915": [
+    "Output VAT",
+    null
+   ],
+   "8917": [
+    "Output VAT",
+    null
+   ],
+   "8920": [
+    "Output VAT",
+    null
+   ],
+   "8921": [
+    "Output VAT",
+    null
+   ],
+   "8922": [
+    "Output VAT",
+    null
+   ],
+   "8925": [
+    "Output VAT",
+    null
+   ],
+   "8930": [
+    "Output VAT",
+    null
+   ],
+   "8931": [
+    "Output VAT",
+    null
+   ],
+   "8932": [
+    "Output VAT",
+    null
+   ],
+   "8933": [
+    "Output VAT",
+    null
+   ],
+   "8935": [
+    "Output VAT",
+    null
+   ],
+   "8940": [
+    "Output VAT",
+    null
+   ],
+   "8945": [
+    "Output VAT",
+    null
+   ],
+   "8947": [
+    "Output VAT",
+    null
+   ]
+  },
+  "tax_codes": {
+   "2": [
+    "Output VAT",
+    7.0
+   ],
+   "3": [
+    "Output VAT",
+    19.0
+   ],
+   "8": [
+    "Input VAT",
+    7.0
+   ],
+   "9": [
+    "Input VAT",
+    19.0
+   ],
+   "401": [
+    "Input VAT",
+    19.0
+   ]
+  },
+  "tax_accounts": {
+   "Output VAT|19": "1776",
+   "Output VAT|7": "1771",
+   "Input VAT|19": "1576",
+   "Input VAT|7": "1571"
+  }
+ },
+ "04": {
+  "automatic_accounts": {
+   "1181": [
+    "Input VAT",
+    7.0
+   ],
+   "1182": [
+    "Input VAT",
+    5.0
+   ],
+   "1184": [
+    "Input VAT",
+    16.0
+   ],
+   "1186": [
+    "Input VAT",
+    19.0
+   ],
+   "3260": [
+    "Output VAT",
+    null
+   ],
+   "3261": [
+    "Output VAT",
+    null
+   ],
+   "3264": [
+    "Output VAT",
+    null
+   ],
+   "3270": [
+    "Output VAT",
+    null
+   ],
+   "3272": [
+    "Output VAT",
+    null
+   ],
+   "4100": [
+    "Output VAT",
+    0.0
+   ],
+   "4105": [
+    "Output VAT",
+    0.0
+   ],
+   "4110": [
+    "Output VAT",
+    0.0
+   ],
+   "4120": [
+    "Output VAT",
+    0.0
+   ],
+   "4125": [
+    "Output VAT",
+    null
+   ],
+   "4130": [
+    "Output VAT",
+    null
+   ],
+   "4133": [
+    "Output VAT",
+    null
+   ],
+   "4134": [
+    "Output VAT",
+    null
+   ],
+   "4135": [
+    "Output VAT",
+    null
+   ],
+   "4136": [
+    "Output VAT",
+    null
+   ],
+   "4139": [
+    "Output VAT",
+    null
+   ],
+   "4140": [
+    "Output VAT",
+    0.0
+   ],
+   "4150": [
+    "Output VAT",
+    0.0
+   ],
+   "4160": [
+    "Output VAT",
+    0.0
+   ],
+   "4165": [
+    "Output VAT",
+    0.0
+   ],
+   "4184": [
+    "Output VAT",
+    0.0
+   ],
+   "4290": [
+    "Output VAT",
+    0.0
+   ],
+   "4300": [
+    "Output VAT",
+    7.0
+   ],
+   "4310": [
+    "Output VAT",
+    null
+   ],
+   "4315": [
+    "Output VAT",
+    null
+   ],
+   "4334": [
+    "Output VAT",
+    7.0
+   ],
+   "4335": [
+    "Output VAT",
+    null
+   ],
+   "4336": [
+    "Output VAT",
+    null
+   ],
+   "4337": [
+    "Output VAT",
+    null
+   ],
+   "4338": [
+    "Output VAT",
+    null
+   ],
+   "4339": [
+    "Output VAT",
+    null
+   ],
+   "4340": [
+    "Output VAT",
+    16.0
+   ],
+   "4400": [
+    "Output VAT",
+    19.0
+   ],
+   "4410": [
+    "Output VAT",
+    19.0
+   ],
+   "4449": [
+    "Output VAT",
+    null
+   ],
+   "4564": [
+    "Output VAT",
+    0.0
+   ],
+   "4565": [
+    "Output VAT",
+    0.0
+   ],
+   "4569": [
+    "Output VAT",
+    19.0
+   ],
+   "4610": [
+    "Output VAT",
+    null
+   ],
+   "4616": [
+    "Output VAT",
+    null
+   ],
+   "4620": [
+    "Output VAT",
+    null
+   ],
+   "4630": [
+    "Output VAT",
+    null
+   ],
+   "4636": [
+    "Output VAT",
+    null
+   ],
+   "4640": [
+    "Output VAT",
+    null
+   ],
+   "4645": [
+    "Output VAT",
+    null
+   ],
+   "4646": [
+    "Output VAT",
+    null
+   ],
+   "4650": [
+    "Output VAT",
+    null
+   ],
+   "4656": [
+    "Output VAT",
+    null
+   ],
+   "4660": [
+    "Output VAT",
+    null
+   ],
+   "4670": [
+    "Output VAT",
+    null
+   ],
+   "4676": [
+    "Output VAT",
+    null
+   ],
+   "4680": [
+    "Output VAT",
+    null
+   ],
+   "4686": [
+    "Output VAT",
+    null
+   ],
+   "4701": [
+    "Output VAT",
+    null
+   ],
+   "4702": [
+    "Output VAT",
+    null
+   ],
+   "4703": [
+    "Output VAT",
+    null
+   ],
+   "4704": [
+    "Output VAT",
+    null
+   ],
+   "4705": [
+    "Output VAT",
+    null
+   ],
+   "4706": [
+    "Output VAT",
+    null
+   ],
+   "4707": [
+    "Output VAT",
+    null
+   ],
+   "4708": [
+    "Output VAT",
+    null
+   ],
+   "4709": [
+    "Output VAT",
+    null
+   ],
+   "4710": [
+    "Output VAT",
+    7.0
+   ],
+   "4719": [
+    "Output VAT",
+    0.0
+   ],
+   "4720": [
+    "Output VAT",
+    19.0
+   ],
+   "4724": [
+    "Output VAT",
+    null
+   ],
+   "4725": [
+    "Output VAT",
+    null
+   ],
+   "4726": [
+    "Output VAT",
+    null
+   ],
+   "4730": [
+    "Output VAT",
+    null
+   ],
+   "4731": [
+    "Output VAT",
+    7.0
+   ],
+   "4734": [
+    "Output VAT",
+    0.0
+   ],
+   "4736": [
+    "Output VAT",
+    19.0
+   ],
+   "4738": [
+    "Output VAT",
+    null
+   ],
+   "4741": [
+    "Output VAT",
+    null
+   ],
+   "4742": [
+    "Output VAT",
+    null
+   ],
+   "4743": [
+    "Output VAT",
+    0.0
+   ],
+   "4745": [
+    "Output VAT",
+    null
+   ],
+   "4746": [
+    "Output VAT",
+    null
+   ],
+   "4748": [
+    "Output VAT",
+    null
+   ],
+   "4750": [
+    "Output VAT",
+    7.0
+   ],
+   "4760": [
+    "Output VAT",
+    19.0
+   ],
+   "4780": [
+    "Output VAT",
+    7.0
+   ],
+   "4790": [
+    "Output VAT",
+    19.0
+   ],
+   "4834": [
+    "Output VAT",
+    null
+   ],
+   "4836": [
+    "Output VAT",
+    null
+   ],
+   "4841": [
+    "Output VAT",
+    null
+   ],
+   "4842": [
+    "Output VAT",
+    null
+   ],
+   "4844": [
+    "Output VAT",
+    null
+   ],
+   "4845": [
+    "Output VAT",
+    null
+   ],
+   "4848": [
+    "Output VAT",
+    null
+   ],
+   "4861": [
+    "Output VAT",
+    null
+   ],
+   "4862": [
+    "Output VAT",
+    null
+   ],
+   "4865": [
+    "Output VAT",
+    null
+   ],
+   "4866": [
+    "Output VAT",
+    null
+   ],
+   "4867": [
+    "Output VAT",
+    null
+   ],
+   "4941": [
+    "Output VAT",
+    7.0
+   ],
+   "4945": [
+    "Output VAT",
+    19.0
+   ],
+   "4947": [
+    "Output VAT",
+    null
+   ],
+   "4948": [
+    "Output VAT",
+    null
+   ],
+   "5110": [
+    "Input VAT",
+    null
+   ],
+   "5130": [
+    "Input VAT",
+    null
+   ],
+   "5160": [
+    "Input VAT",
+    null
+   ],
+   "5162": [
+    "Input VAT",
+    null
+   ],
+   "5166": [
+    "Input VAT",
+    null
+   ],
+   "5167": [
+    "Input VAT",
+    null
+   ],
+   "5170": [
+    "Input VAT",
+    null
+   ],
+   "5171": [
+    "Input VAT",
+    null
+   ],
+   "5175": [
+    "Input VAT",
+    null
+   ],
+   "5176": [
+    "Input VAT",
+    null
+   ],
+   "5189": [
+    "Input VAT",
+    null
+   ],
+   "5191": [
+    "Input VAT",
+    null
+   ],
+   "5192": [
+    "Input VAT",
+    null
+   ],
+   "5300": [
+    "Input VAT",
+    7.0
+   ],
+   "5347": [
+    "Input VAT",
+    7.0
+   ],
+   "5400": [
+    "Input VAT",
+    19.0
+   ],
+   "5418": [
+    "Input VAT",
+    19.0
+   ],
+   "5420": [
+    "Input VAT",
+    null
+   ],
+   "5425": [
+    "Input VAT",
+    null
+   ],
+   "5430": [
+    "Input VAT",
+    null
+   ],
+   "5435": [
+    "Input VAT",
+    null
+   ],
+   "5440": [
+    "Input VAT",
+    null
+   ],
+   "5505": [
+    "Input VAT",
+    5.5
+   ],
+   "5540": [
+    "Input VAT",
+    null
+   ],
+   "5550": [
+    "Input VAT",
+    null
+   ],
+   "5552": [
+    "Input VAT",
+    null
+   ],
+   "5553": [
+    "Input VAT",
+    null
+   ],
+   "5560": [
+    "Input VAT",
+    null
+   ],
+   "5565": [
+    "Input VAT",
+    null
+   ],
+   "5710": [
+    "Input VAT",
+    7.0
+   ],
+   "5714": [
+    "Input VAT",
+    null
+   ],
+   "5715": [
+    "Input VAT",
+    null
+   ],
+   "5717": [
+    "Input VAT",
+    null
+   ],
+   "5718": [
+    "Input VAT",
+    null
+   ],
+   "5720": [
+    "Input VAT",
+    19.0
+   ],
+   "5724": [
+    "Input VAT",
+    null
+   ],
+   "5725": [
+    "Input VAT",
+    null
+   ],
+   "5730": [
+    "Input VAT",
+    null
+   ],
+   "5731": [
+    "Input VAT",
+    7.0
+   ],
+   "5733": [
+    "Input VAT",
+    null
+   ],
+   "5734": [
+    "Input VAT",
+    null
+   ],
+   "5736": [
+    "Input VAT",
+    19.0
+   ],
+   "5738": [
+    "Input VAT",
+    null
+   ],
+   "5741": [
+    "Input VAT",
+    null
+   ],
+   "5743": [
+    "Input VAT",
+    null
+   ],
+   "5744": [
+    "Input VAT",
+    null
+   ],
+   "5745": [
+    "Input VAT",
+    null
+   ],
+   "5746": [
+    "Input VAT",
+    null
+   ],
+   "5748": [
+    "Input VAT",
+    null
+   ],
+   "5750": [
+    "Input VAT",
+    7.0
+   ],
+   "5754": [
+    "Input VAT",
+    null
+   ],
+   "5755": [
+    "Input VAT",
+    null
+   ],
+   "5760": [
+    "Input VAT",
+    19.0
+   ],
+   "5780": [
+    "Input VAT",
+    7.0
+   ],
+   "5784": [
+    "Input VAT",
+    null
+   ],
+   "5785": [
+    "Input VAT",
+    null
+   ],
+   "5787": [
+    "Input VAT",
+    null
+   ],
+   "5790": [
+    "Input VAT",
+    19.0
+   ],
+   "5792": [
+    "Input VAT",
+    null
+   ],
+   "5793": [
+    "Input VAT",
+    null
+   ],
+   "5794": [
+    "Input VAT",
+    5.5
+   ],
+   "5795": [
+    "Input VAT",
+    9.0
+   ],
+   "5798": [
+    "Input VAT",
+    null
+   ],
+   "5906": [
+    "Input VAT",
+    19.0
+   ],
+   "5908": [
+    "Input VAT",
+    7.0
+   ],
+   "5910": [
+    "Input VAT",
+    null
+   ],
+   "5913": [
+    "Input VAT",
+    null
+   ],
+   "5915": [
+    "Input VAT",
+    null
+   ],
+   "5920": [
+    "Input VAT",
+    null
+   ],
+   "5923": [
+    "Input VAT",
+    null
+   ],
+   "5925": [
+    "Input VAT",
+    null
+   ],
+   "5930": [
+    "Input VAT",
+    null
+   ],
+   "5933": [
+    "Input VAT",
+    null
+   ],
+   "5935": [
+    "Input VAT",
+    null
+   ],
+   "5940": [
+    "Input VAT",
+    null
+   ],
+   "5943": [
+    "Input VAT",
+    null
+   ],
+   "5945": [
+    "Input VAT",
+    null
+   ],
+   "5950": [
+    "Input VAT",
+    null
+   ],
+   "5951": [
+    "Input VAT",
+    null
+   ],
+   "5953": [
+    "Input VAT",
+    null
+   ],
+   "5954": [
+    "Input VAT",
+    null
+   ],
+   "6281": [
+    "Output VAT",
+    7.0
+   ],
+   "6286": [
+    "Output VAT",
+    19.0
+   ],
+   "6884": [
+    "Output VAT",
+    null
+   ],
+   "6885": [
+    "Output VAT",
+    null
+   ],
+   "6888": [
+    "Output VAT",
+    null
+   ],
+   "6931": [
+    "Output VAT",
+    7.0
+   ],
+   "6932": [
+    "Output VAT",
+    null
+   ],
+   "6933": [
+    "Output VAT",
+    null
+   ],
+   "6936": [
+    "Output VAT",
+    19.0
+   ],
+   "6938": [
+    "Output VAT",
+    null
+   ]
+  },
+  "tax_codes": {
+   "2": [
+    "Output VAT",
+    7.0
+   ],
+   "3": [
+    "Output VAT",
+    19.0
+   ],
+   "8": [
+    "Input VAT",
+    7.0
+   ],
+   "9": [
+    "Input VAT",
+    19.0
+   ],
+   "401": [
+    "Input VAT",
+    19.0
+   ]
+  },
+  "tax_accounts": {
+   "Output VAT|19": "3806",
+   "Output VAT|7": "3801",
+   "Input VAT|19": "1406",
+   "Input VAT|7": "1401"
+  }
+ }
+}
