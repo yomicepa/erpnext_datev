@@ -52,7 +52,8 @@ class DATEVImport(Document):
 	# end: auto-generated types
 
 	def validate(self):
-		if self.status not in EDITABLE:
+		if self.status not in EDITABLE or not self.import_file:
+			# without a file, Frappe's mandatory check shows the right message
 			return
 
 		file_hash = hashlib.sha256(self.get_file_content()).hexdigest()
@@ -63,8 +64,10 @@ class DATEVImport(Document):
 		self.check_duplicate()
 
 	def on_trash(self):
-		if self.status in ("Queued", "Imported"):
+		if self.status == "Imported":
 			frappe.throw(_("Undo the import before deleting it."))
+		if self.status == "Queued":
+			frappe.throw(_("The import is running. If it is stuck, use Reset first."))
 
 	def get_file_content(self) -> bytes:
 		file_doc = frappe.get_doc("File", {"file_url": self.import_file})
@@ -137,6 +140,7 @@ class DATEVImport(Document):
 
 		plan = self.make_plan()
 		self.reset_result()
+		check_overlap(plan, self.company, self.name)
 
 		header = plan.header
 		if header:
@@ -145,26 +149,17 @@ class DATEVImport(Document):
 			self.client_number = header.client_number
 			self.chart_of_accounts = f"SKR{plan.skr}" if plan.skr else ""
 			self.fiscal_year_start = header.fiscal_year_start
-			self.period_from = header.date_from
-			self.period_to = header.date_to
 			self.account_length = header.account_length
-
-		if plan.bookings:
-			dates = [b.posting_date for b in plan.bookings]
-			self.period_from = self.period_from or min(dates)
-			self.period_to = self.period_to or max(dates)
+		self.period_from = plan.period_from
+		self.period_to = plan.period_to
 
 		self.bookings = len(plan.bookings)
 		self.new_accounts = len(plan.new_accounts)
 		self.new_parties = len(plan.new_parties)
 		self.total_debit = float(sum(v[0] for v in plan.totals.values()))
 		self.total_credit = float(sum(v[1] for v in plan.totals.values()))
-		for key in sorted(plan.totals, key=lambda k: (len(Planner.clean(k)), Planner.clean(k))):
-			debit, credit = plan.totals[key]
-			self.append(
-				"totals",
-				{"datev_account": Planner.clean(key), "debit": float(debit), "credit": float(credit)},
-			)
+		for key, (debit, credit) in sorted(plan_totals(plan).items(), key=lambda kv: (len(kv[0]), kv[0])):
+			self.append("totals", {"datev_account": key, "debit": debit, "credit": credit})
 
 		self.errors = "\n".join(plan.errors)
 		self.preview = self.make_preview(plan)
@@ -257,14 +252,7 @@ class DATEVImport(Document):
 
 		self.status = "Queued"
 		self.save()
-		frappe.enqueue(
-			run_import,
-			queue="long",
-			timeout=4 * 3600,
-			import_name=self.name,
-			now=frappe.flags.in_test,
-			enqueue_after_commit=True,
-		)
+		self.enqueue(run_import)
 		return self.status
 
 	@frappe.whitelist()
@@ -275,15 +263,94 @@ class DATEVImport(Document):
 
 		self.status = "Queued"
 		self.save()
+		self.enqueue(run_undo)
+		return self.status
+
+	def enqueue(self, method):
 		frappe.enqueue(
-			run_undo,
+			method,
 			queue="long",
 			timeout=4 * 3600,
+			job_id=get_job_id(self.name),
+			deduplicate=True,
 			import_name=self.name,
 			now=frappe.flags.in_test,
 			enqueue_after_commit=True,
 		)
+
+	@frappe.whitelist()
+	def reset_queued(self):
+		"""
+		Recover from a background job that stopped without finishing
+		(worker restart, timeout). Its changes were rolled back by the database.
+		"""
+		self.check_permission("write")
+		if self.status != "Queued":
+			frappe.throw(_("Only a queued import can be reset."))
+		if is_job_enqueued(get_job_id(self.name)):
+			frappe.throw(_("The background job is still queued or running. Wait until it is done."))
+
+		count = frappe.db.count("Journal Entry", {"datev_import": self.name, "docstatus": 1})
+		self.db_set(
+			{
+				"status": "Imported" if count else "Failed",
+				"journal_entries": count,
+				"errors": _(
+					"The background job stopped without finishing. Its changes were rolled back. Status was reset."
+				),
+			}
+		)
 		return self.status
+
+
+def get_job_id(import_name):
+	return f"datev_import::{import_name}"
+
+
+def is_job_enqueued(job_id):
+	from frappe.utils.background_jobs import is_job_enqueued as enqueued
+
+	return enqueued(job_id)
+
+
+def plan_totals(plan) -> dict:
+	"""{DATEV account: (debit, credit)} rounded to cents, as stored in the totals table."""
+	return {
+		Planner.clean(key): (round(float(debit), 2), round(float(credit), 2))
+		for key, (debit, credit) in plan.totals.items()
+	}
+
+
+def check_overlap(plan, company, import_name):
+	"""
+	Block a second import of the same period. A new DATEV export of the same
+	year is a different file (new timestamp), so the file hash alone does not
+	find it.
+	"""
+	if not (plan.period_from and plan.period_to):
+		return
+	other = frappe.db.get_value(
+		"DATEV Import",
+		{
+			"company": company,
+			"status": ["in", ["Queued", "Imported"]],
+			"name": ["!=", import_name],
+			"period_from": ["<=", plan.period_to],
+			"period_to": [">=", plan.period_from],
+		},
+		["name", "period_from", "period_to"],
+		as_dict=True,
+	)
+	if other:
+		plan.error(
+			_(
+				"Bookings from {0} to {1} were already imported by {2}, and this file overlaps that period. Undo {2} first, or remove the overlapping bookings from the file."
+			).format(
+				frappe.utils.formatdate(other.period_from),
+				frappe.utils.formatdate(other.period_to),
+				other.name,
+			)
+		)
 
 
 def run_import(import_name):
@@ -291,8 +358,16 @@ def run_import(import_name):
 	frappe.db.savepoint("datev_import")
 	try:
 		plan = doc.make_plan()
+		check_overlap(plan, doc.company, doc.name)
 		if plan.errors:
 			frappe.throw("\n".join(plan.errors))
+		checked = {row.datev_account: (round(row.debit, 2), round(row.credit, 2)) for row in doc.totals}
+		if plan_totals(plan) != checked or len(plan.bookings) != doc.bookings:
+			frappe.throw(
+				_(
+					"The file or the DATEV Settings changed after Check File, so the result would differ from the preview. Check the file again."
+				)
+			)
 		count = execute_plan(plan, doc.company, doc.name)
 	except Exception:
 		frappe.db.rollback(save_point="datev_import")

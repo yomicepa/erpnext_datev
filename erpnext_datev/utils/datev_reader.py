@@ -198,10 +198,9 @@ def parse_booking_date(value: str, header: DatevHeader) -> date:
 	if not start:
 		raise ValueError("the file header has no fiscal year start")
 
-	result = date(start.year, month, day)
-	if result < start:
-		result = date(start.year + 1, month, day)
-	return result
+	# decide the year first: 29 February only exists in leap years
+	year = start.year if (month, day) >= (start.month, start.day) else start.year + 1
+	return date(year, month, day)
 
 
 def get(row: dict, *names: str) -> str:

@@ -68,7 +68,11 @@ How the data is imported:
 - **VAT**: DATEV calculates VAT automatically for tax codes (BU-Schlüssel) and automatic accounts (for example 4400 "Erlöse 19 % USt"). The import splits these gross amounts into net amount and VAT. The tax codes 2, 3, 8, 9 and 401 and the automatic accounts of SKR03/SKR04 (from the DATEV charts) are built in; add or change rules in **DATEV Settings > Import: VAT Rules**. A tax code or automatic account with an unknown rate blocks the import instead of guessing. Code 40 turns the automatic off, and bookings against the _Temporary Against Account Number_ (9090) have no automatic, like in DATEV.
 - Reversals (Generalumkehr) are booked on the opposite side.
 - Amounts in a foreign currency need the column _Basis-Umsatz_ in the company currency.
-- The same file cannot be imported twice for a company (unless the first import was undone).
+- A zip may contain several booking files (for example one batch per month); each line is read with the header of its own file.
+- **No double import**: the same file, or any file whose period overlaps an import that is already done, is blocked (undo the first import to replace it). A new export of the same year counts as overlapping, even though the file is different.
+- The import posts exactly what Check File showed: if the file or the DATEV Settings change in between, the import stops and asks for a new check.
+- With a tax code, the VAT is booked on the revenue/expense account, not on the customer/supplier or bank/cash account (if both are revenue/expense accounts, on the Gegenkonto, like DATEV).
+- If the server stops during an import (restart, timeout), the database rolls everything back and the import stays "Queued". Use **Reset** to set it to Failed (or Imported for a stopped undo).
 
 > [!NOTE]
 > Bookings with special tax keys (for example reverse charge, EU deliveries, partial input VAT) need a VAT rule before they can be imported. Check the first import of real data with the **Balance Comparison** against the tax consultant's trial balance (Summen- und Saldenliste).

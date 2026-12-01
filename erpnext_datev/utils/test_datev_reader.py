@@ -96,6 +96,14 @@ class TestDatevReader(TestCase):
 		# March is before July: it belongs to the next calendar year
 		self.assertEqual(parse_booking_date("1503", h), date(2027, 3, 15))
 
+	def test_29_february_in_fiscal_year_not_starting_in_january(self):
+		# 2027 is no leap year, 2028 is: 29.02. belongs to 2028
+		h = read_file("x.csv", booking_file([], fy="20270701", start="20270701", end="20280630")).header
+		self.assertEqual(parse_booking_date("2902", h), date(2028, 2, 29))
+		h = read_file("x.csv", booking_file([], fy="20260701", start="20260701", end="20270630")).header
+		with self.assertRaises(ValueError):
+			parse_booking_date("2902", h)  # 2027 is no leap year
+
 	def test_account_length_from_header(self):
 		content = booking_file([]).replace(b";4;20260101;20261231", b";5;20260101;20261231")
 		self.assertEqual(read_file("x.csv", content).header.account_length, 5)

@@ -49,10 +49,10 @@ def header(category, name, client=CLIENT, consultant=CONSULTANT, fy_start=None, 
 	return ";".join(f'"{f}"' if f and not f.isdigit() else f for f in fields)
 
 
-def booking_file(rows, **kwargs):
+def booking_file(rows, start=None, end=None, **kwargs):
 	"""rows: dicts with keys amount, side, konto, gegen, bu, date, ref, text, kost1, gu"""
 	lines = [
-		header(21, "Buchungsstapel", start=f"{YEAR}0101", end=f"{YEAR}1231", **kwargs),
+		header(21, "Buchungsstapel", start=start or f"{YEAR}0101", end=end or f"{YEAR}1231", **kwargs),
 		csv_line(BOOKING_COLUMNS),
 	]
 	for r in rows:
@@ -223,6 +223,95 @@ class TestDatevImport(DatevImportTestCase):
 			booking_file([{"amount": "119,00", "side": "H", "konto": "1800", "gegen": "6815", "bu": "9"}])
 		)
 		self.assertEqual(self.gl(doc), {"1800": (0, 119), "6815": (100, 0), "1406": (19, 0)})
+
+	def test_tax_code_on_expense_in_konto(self):
+		# expense in Konto, bank in Gegenkonto: VAT still belongs to the expense
+		doc = self.check_and_import(
+			booking_file([{"amount": "119,00", "side": "S", "konto": "6815", "gegen": "1800", "bu": "9"}])
+		)
+		self.assertEqual(self.gl(doc), {"6815": (100, 0), "1406": (19, 0), "1800": (0, 119)})
+
+	def test_monthly_batches_in_one_zip(self):
+		content = zip_files(
+			{
+				"EXTF_Buchungsstapel_01.csv": booking_file(
+					[{"amount": "10,00", "konto": "1800", "gegen": "4400", "bu": "40", "date": "1501"}],
+					start=f"{YEAR}0101",
+					end=f"{YEAR}0131",
+				),
+				"EXTF_Buchungsstapel_02.csv": booking_file(
+					[{"amount": "20,00", "konto": "1800", "gegen": "4400", "bu": "40", "date": "1502"}],
+					start=f"{YEAR}0201",
+					end=f"{YEAR}0228",
+				),
+			}
+		)
+		doc = self.check_and_import(content)
+		self.assertEqual(doc.journal_entries, 2)
+		self.assertEqual(str(doc.period_from), f"{YEAR}-01-01")
+		self.assertEqual(str(doc.period_to), f"{YEAR}-02-28")
+		dates = sorted(str(je.posting_date) for je in self.entries(doc))
+		self.assertEqual(dates, [f"{YEAR}-01-15", f"{YEAR}-02-15"])
+
+	def test_overlapping_period_is_blocked(self):
+		# a new export of the same period is a different file (new header), but must not be imported twice
+		row = {"amount": "10,00", "konto": "1800", "gegen": "4400", "bu": "40"}
+		first = self.check_and_import(booking_file([row], start=f"{YEAR}0301", end=f"{YEAR}0331"))
+		second = self.make_import(booking_file([row], start=f"{YEAR}0301", end=f"{YEAR}0331"))
+		second.check_file()
+		self.assertEqual(second.status, "Draft")
+		self.assertIn(first.name, second.errors)
+
+		# another month is fine
+		third = self.make_import(
+			booking_file([{**row, "date": "1504"}], start=f"{YEAR}0401", end=f"{YEAR}0430")
+		)
+		third.check_file()
+		self.assertEqual(third.status, "Checked", third.errors)
+
+	def test_changed_settings_after_check_fail_the_import(self):
+		settings = frappe.get_doc("DATEV Settings", COMPANY)
+		settings.append(
+			"tax_rules", {"rule_type": "Tax Code", "key": "77", "vat_side": "Input VAT", "rate": 7}
+		)
+		settings.save()
+		doc = self.make_import(
+			booking_file([{"amount": "107,00", "side": "H", "konto": "1800", "gegen": "6815", "bu": "77"}])
+		)
+		doc.check_file()
+		self.assertEqual(doc.status, "Checked", doc.errors)
+
+		settings.reload()
+		settings.tax_rules[0].rate = 19
+		settings.save()
+
+		doc.start_import()
+		doc.reload()
+		self.assertEqual(doc.status, "Failed")
+		self.assertIn("Check the file again", doc.errors)
+		self.assertEqual(frappe.db.count("Journal Entry", {"datev_import": doc.name}), 0)
+
+	def test_reset_stuck_import(self):
+		doc = self.make_import(booking_file([{"amount": "10,00", "konto": "1800", "gegen": "4400"}]))
+		doc.check_file()
+		doc.db_set("status", "Queued")  # as if the worker died
+		with self.assertRaises(frappe.ValidationError):
+			doc.delete()
+
+		from erpnext_datev.erpnext_datev.doctype.datev_import import datev_import
+
+		with patch.object(datev_import, "is_job_enqueued", return_value=True):
+			with self.assertRaises(frappe.ValidationError):
+				doc.reset_queued()
+		with patch.object(datev_import, "is_job_enqueued", return_value=False):
+			doc.reset_queued()
+		doc.reload()
+		self.assertEqual(doc.status, "Failed")
+
+	def test_save_without_file(self):
+		doc = frappe.get_doc({"doctype": "DATEV Import", "company": COMPANY})
+		with self.assertRaises(frappe.MandatoryError):
+			doc.insert()
 
 	def test_code_40_suspends_automatic(self):
 		doc = self.check_and_import(

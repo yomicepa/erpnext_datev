@@ -34,6 +34,17 @@ frappe.ui.form.on("DATEV Import", {
 			}).addClass("btn-primary");
 		}
 
+		if (frm.doc.status === "Queued") {
+			frm.add_custom_button(__("Reset"), () => {
+				frappe.confirm(
+					__(
+						"Use this only if the background job stopped without finishing (for example after a server restart). Reset the status?"
+					),
+					() => call(frm, "reset_queued")
+				);
+			});
+		}
+
 		if (frm.doc.status === "Imported") {
 			frm.add_custom_button(__("Balance Comparison"), () => {
 				frappe.set_route("query-report", "DATEV Balance Comparison", {

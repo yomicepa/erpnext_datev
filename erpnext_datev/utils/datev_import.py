@@ -73,6 +73,8 @@ class Booking:
 class ImportPlan:
 	header: object = None
 	skr: str = ""
+	period_from: object = None
+	period_to: object = None
 	errors: list = field(default_factory=list)
 	warnings: list = field(default_factory=list)
 	new_accounts: dict = field(default_factory=dict)  # number -> {account_name, root_type}
@@ -159,7 +161,14 @@ class Planner:
 		self.missing_fiscal_years = set()
 		for f in bookings:
 			for line, row in f.rows:
-				self.plan_row(f.file_name, line, row)
+				self.plan_row(f.file_name, line, row, f.header)
+
+		# the import period covers all booking files (e.g. one batch per month)
+		starts = [f.header.date_from for f in bookings if f.header.date_from]
+		ends = [f.header.date_to for f in bookings if f.header.date_to]
+		dates = [b.posting_date for b in self.plan.bookings]
+		self.plan.period_from = min(starts + dates) if starts or dates else None
+		self.plan.period_to = max(ends + dates) if ends or dates else None
 
 		self.check_balance()
 		return self.plan
@@ -331,6 +340,18 @@ class Planner:
 			if start <= n <= end:
 				return root_type
 		return None
+
+	def is_financial(self, number: str) -> bool:
+		"""Bank or cash account: by its ERPNext account type, else by the SKR number range."""
+		_found, account = self.find_account(number)
+		if account and account.account_type in ("Bank", "Cash"):
+			return True
+		n = int(self.chart_key(number))
+		if self.plan.skr == "04":
+			return 1600 <= n <= 1899
+		if self.plan.skr == "03":
+			return 1000 <= n <= 1299
+		return False
 
 	def is_opening_account(self, number: str) -> bool:
 		if self.is_personal(number):
@@ -515,8 +536,26 @@ class Planner:
 			side, rate = rule
 			if not side or not rate:
 				return None
-			taxed = "konto" if self.is_personal(gegenkonto) else "gegenkonto"
-			return taxed, side, Decimal(str(rate)), self.tax_account(("Tax Code", code), side, rate, where)
+			# VAT belongs to the revenue/expense side: not a customer/supplier, not bank/cash.
+			# If both qualify, DATEV's convention applies: the code belongs to the Gegenkonto.
+			candidates = [
+				taxed
+				for taxed, number in (("gegenkonto", gegenkonto), ("konto", konto))
+				if not self.is_personal(number) and not self.is_financial(number)
+			]
+			if not candidates:
+				self.plan.error(
+					_("{0}: tax code {1} on a line without a revenue or expense account ({2} / {3}).").format(
+						where, code, konto, gegenkonto
+					)
+				)
+				return False
+			return (
+				candidates[0],
+				side,
+				Decimal(str(rate)),
+				self.tax_account(("Tax Code", code), side, rate, where),
+			)
 
 		if self.is_no_automatic_account(konto) or self.is_no_automatic_account(gegenkonto):
 			return None
@@ -569,7 +608,8 @@ class Planner:
 
 	# ---------------------------------------------------------------- booking
 
-	def plan_row(self, file_name, line, row):
+	def plan_row(self, file_name, line, row, header):
+		"""Plan one DATEV line. `header` is the header of the line's own file (batch)."""
 		where = _("{0} line {1}").format(file_name, line)
 		errors_before = len(self.plan.errors)
 
@@ -614,18 +654,14 @@ class Planner:
 			return
 
 		try:
-			posting_date = parse_booking_date(get(row, "Belegdatum"), self.header)
+			posting_date = parse_booking_date(get(row, "Belegdatum"), header)
 		except ValueError as e:
 			self.plan.error(f"{where}: {e}")
 			return
-		if (
-			self.header.date_from
-			and self.header.date_to
-			and not (self.header.date_from <= posting_date <= self.header.date_to)
-		):
+		if header.date_from and header.date_to and not (header.date_from <= posting_date <= header.date_to):
 			self.plan.error(
 				_("{0}: date {1} is outside the batch period {2} - {3}.").format(
-					where, posting_date, self.header.date_from, self.header.date_to
+					where, posting_date, header.date_from, header.date_to
 				)
 			)
 			return
