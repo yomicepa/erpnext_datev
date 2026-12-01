@@ -308,6 +308,18 @@ class TestDatevImport(DatevImportTestCase):
 		doc.reload()
 		self.assertEqual(doc.status, "Failed")
 
+	def test_file_stored_in_s3(self):
+		# with frappe_s3_attachment, the File has an S3 key and no local copy
+		from erpnext_datev.erpnext_datev.doctype.datev_import import datev_import
+
+		local = frappe._dict(s3_object_key=None, get_content=lambda: "local text")
+		self.assertEqual(datev_import.read_file(local), b"local text")
+
+		s3_file = frappe._dict(s3_object_key="site/private/x.zip", s3_container="bucket")
+		with patch.object(datev_import, "read_from_s3", return_value=b"zip bytes") as reader:
+			self.assertEqual(datev_import.read_file(s3_file), b"zip bytes")
+		reader.assert_called_once_with("site/private/x.zip", "bucket")
+
 	def test_save_without_file(self):
 		doc = frappe.get_doc({"doctype": "DATEV Import", "company": COMPANY})
 		with self.assertRaises(frappe.MandatoryError):
