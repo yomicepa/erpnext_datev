@@ -71,8 +71,7 @@ class DATEVImport(Document):
 
 	def get_file_content(self) -> bytes:
 		file_doc = frappe.get_doc("File", {"file_url": self.import_file})
-		content = file_doc.get_content()
-		return content.encode("utf-8") if isinstance(content, str) else content
+		return read_file(file_doc)
 
 	def get_file_name(self) -> str:
 		return (self.import_file or "").rsplit("/", 1)[-1]
@@ -301,6 +300,27 @@ class DATEVImport(Document):
 			}
 		)
 		return self.status
+
+
+def read_file(file_doc) -> bytes:
+	"""
+	Bytes of an attached file, also when the site stores attachments in S3
+	(app frappe_s3_attachment): then the file is not on the local disk.
+	"""
+	key = file_doc.get("s3_object_key")
+	if key:
+		return read_from_s3(key, file_doc.get("s3_container"))
+	content = file_doc.get_content()
+	return content.encode("utf-8") if isinstance(content, str) else content
+
+
+def read_from_s3(key, container=None) -> bytes:
+	if "frappe_s3_attachment" not in frappe.get_installed_apps():
+		frappe.throw(_("The file is stored in S3, but the S3 attachment app is not installed."))
+
+	from frappe_s3_attachment.controller import S3Operations
+
+	return S3Operations().read_file_from_s3(key, container=container)["Body"].read()
 
 
 def get_job_id(import_name):
