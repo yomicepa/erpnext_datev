@@ -340,13 +340,27 @@ class TestDatevImport(DatevImportTestCase):
 
 	def test_unknown_tax_code_blocks_import(self):
 		doc = self.make_import(
-			booking_file([{"amount": "10,00", "konto": "1800", "gegen": "6815", "bu": "77"}])
+			booking_file([{"amount": "10,00", "konto": "1800", "gegen": "6815", "bu": "77"}]),
+			file_name="unknown-code.csv",
 		)
 		doc.check_file()
 		self.assertEqual(doc.status, "Draft")
 		self.assertIn("77", doc.errors)
+		# messages name the uploaded file, not its URL
+		self.assertTrue(doc.errors.startswith("unknown-code.csv line 3:"), doc.errors)
 		with self.assertRaises(frappe.ValidationError):
 			doc.start_import()
+
+	def test_file_name_from_s3_url(self):
+		doc = frappe.new_doc("DATEV Import")
+		doc.import_file = (
+			"/api/method/frappe_s3_attachment.controller.generate_file?key=a%2Fb.csv&file_name=b.csv"
+		)
+		with patch.object(frappe.db, "get_value", return_value="EXTF_Buchungsstapel.csv"):
+			self.assertEqual(doc.get_file_name(), "EXTF_Buchungsstapel.csv")
+		doc.import_file = "/private/files/datev.zip"
+		with patch.object(frappe.db, "get_value", return_value=None):
+			self.assertEqual(doc.get_file_name(), "datev.zip")
 
 	def test_tax_rule_from_settings(self):
 		settings = frappe.get_doc("DATEV Settings", COMPANY)
