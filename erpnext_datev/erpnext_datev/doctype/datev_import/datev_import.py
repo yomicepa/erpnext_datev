@@ -74,7 +74,9 @@ class DATEVImport(Document):
 		return read_file(file_doc)
 
 	def get_file_name(self) -> str:
-		return (self.import_file or "").rsplit("/", 1)[-1]
+		"""The name the user uploaded. The URL can be an S3 link with a query string."""
+		name = frappe.db.get_value("File", {"file_url": self.import_file}, "file_name")
+		return name or (self.import_file or "").split("?", 1)[0].rsplit("/", 1)[-1]
 
 	def check_duplicate(self):
 		other = frappe.db.get_value(
