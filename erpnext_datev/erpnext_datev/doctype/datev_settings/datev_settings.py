@@ -14,6 +14,8 @@ class DATEVSettings(Document):
 	if TYPE_CHECKING:
 		from frappe.types import DF
 
+		from erpnext_datev.erpnext_datev.doctype.datev_tax_rule.datev_tax_rule import DATEVTaxRule
+
 		account_number_length: DF.Int
 		client: DF.Link
 		client_number: DF.Data
@@ -21,6 +23,7 @@ class DATEVSettings(Document):
 		consultant_number: DF.Data
 		exclude_due_date: DF.Check
 		opening_against_account_number: DF.Data | None
+		tax_rules: DF.Table[DATEVTaxRule]
 		temporary_against_account_number: DF.Data
 	# end: auto-generated types
 
